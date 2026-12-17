@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#251d42">
+  <title>Sproutworks · A living puzzle garden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="world" aria-hidden="true"><div id="dust"></div></div>
+  <header>
+    <div class="brand"><span data-icon="logo"></span>Sproutworks</div>
+    <nav aria-label="Game menu">
+      <button id="levels" title="Choose a level" aria-label="Choose a level"><span data-icon="grid"></span><span class="menu-label">Levels</span></button>
+      <button id="sound" aria-label="Mute sound" title="Mute sound"><span data-icon="sound"></span></button>
+      <button id="help" aria-label="How to play" title="How to play"><span data-icon="help"></span></button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow"><i></i><span id="number"></span><i></i></div>
+      <div class="heading">
+        <button id="prev" aria-label="Previous level" title="Previous level"><span data-icon="left"></span></button>
+        <h1></h1>
+        <button id="next" aria-label="Next level" title="Next level"><span data-icon="right"></span></button>
+      </div>
+      <div id="note"></div>
+      <div id="message" role="status" hidden></div>
+    </div>
+    <div id="stage">
+      <canvas id="board" aria-describedby="instruction" role="application" tabindex="0" aria-label="Puzzle board. Use arrow keys to move, Enter to place or rotate a pipe, Backspace to remove, R to reset growth."></canvas>
+    </div>
+    <div class="controls" id="controls">
+      <div id="mode">
+        <div id="build">
+          <button id="arrow" class="tool" title="Pipe · Point the outlet where the vine should go (1)"><span data-icon="arrow"></span><span class="tool-label">Pipe</span><b></b></button>
+          <button id="fork" class="tool" title="Fork · Split into three vines (2)"><span data-icon="fork"></span><span class="tool-label">Fork</span><b></b></button>
+          <button id="erase" title="Remove a piece (E)"><span data-icon="erase"></span><span>Remove</span></button>
+          <div class="divider"></div>
+          <button id="undo" aria-label="Undo" title="Undo last edit (Z)"><span data-icon="undo"></span><span>Undo</span></button>
+        </div>
+        <div id="playback" hidden>
+          <div id="progress"></div>
+          <button id="reset" title="Reset growth and keep all pieces (R)"><span data-icon="reset"></span>Reset growth</button>
+        </div>
+      </div>
+      <button id="step" aria-label="Step forward" title="Grow one tile at a time (S)"><span data-icon="step"></span><span>Step</span></button>
+      <button id="grow" class="green"><span data-icon="play"></span><span>Grow</span></button>
+    </div>
+    <div class="controls" id="palette" hidden></div>
+    <div id="tips">
+      <button id="rotate" title="Rotate the selected pipe clockwise" hidden><span data-icon="rotate"></span>Rotate</button>
+      <span id="instruction"></span>
+      <button id="clear-pieces" hidden>Clear all</button>
+      <button id="hint" title="Reveal one placement"><span data-icon="bulb"></span>Hint</button>
+      <button id="edit" hidden><span data-icon="edit"></span>Edit garden</button>
+      <button id="share" hidden><span data-icon="share"></span>Share</button>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <div class="modal-header">
+      <h2 id="dialogTitle"></h2>
+      <button id="close" aria-label="Close"><span data-icon="close"></span></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script src="engine.js"></script>
+  <script src="art.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
